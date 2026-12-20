@@ -41,6 +41,14 @@
     applyFilter(prefs.filter || 'all');
   }
 
+  // hero project cards: if the target is hidden by the filter, show all first
+  document.querySelectorAll('.hcard').forEach(a => {
+    a.addEventListener('click', () => {
+      const t = document.getElementById(a.getAttribute('href').slice(1));
+      if (t && t.hidden) applyFilter('all');
+    });
+  });
+
   // ---------- Lightbox: arrows, swipe, Esc, captions ----------
   const lb = document.getElementById('lb');
   const lbimg = document.getElementById('lbimg');

@@ -66,3 +66,23 @@ nav a.active{color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom
 .lb-close{top:10px;transform:none;inset-inline-end:10px;width:40px;height:40px;font-size:1.5rem}
 #lbcap{position:absolute;bottom:0;inset-inline:0;margin:0;padding:10px 14px;background:rgba(0,0,0,.55);color:#fff;font-size:.9rem;display:flex;justify-content:space-between;gap:12px}
 .lb-count{opacity:.7;white-space:nowrap}
+
+/* ---- hero: name on the left, glowing project cards on the right ---- */
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;direction:ltr}
+.hero-text{text-align:left}
+.hero-cards{display:grid;gap:14px}
+.hcard{position:relative;display:flex;align-items:center;gap:14px;padding:10px;background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.45);border-radius:6px;color:#fff;text-decoration:none;overflow:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .4s,border-color .4s}
+.hcard::before{content:"";position:absolute;inset:-6px;border-radius:10px;background:radial-gradient(closest-side,rgba(201,162,39,.55),transparent 70%);filter:blur(10px);z-index:-1;opacity:.7;transition:opacity .4s}
+.hcard img{width:96px;height:64px;object-fit:cover;border-radius:4px;flex:none}
+.hcard-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hcard-meta{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.hcard-title{font-size:1.02rem;font-weight:600}
+.hcard:hover{transform:translateX(-6px);background:rgba(255,255,255,.12);border-color:var(--gold)}
+.hcard:hover::before{opacity:1}
+.hero .wrap{position:relative;z-index:1}
+/* keep the project anchors clear of the sticky header */
+.project{scroll-margin-top:90px}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hcard img{width:76px;height:52px}
+}
