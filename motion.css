@@ -1,0 +1,72 @@
+/* motion.css — subtle architectural motion for arch - tech */
+
+/* 1) Background: slow-drifting blueprint grid (fades toward the edges) */
+body{position:relative}
+body::before{
+  content:"";
+  position:fixed;
+  inset:-60px;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(201,162,39,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,162,39,.12) 1px,transparent 1px),
+    radial-gradient(circle,rgba(29,29,27,.22) 1.5px,transparent 2px);
+  background-size:60px 60px,60px 60px,60px 60px;
+  background-position:0 0,0 0,30px 30px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%);
+          mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%);
+  animation:blueprint-drift 60s linear infinite;
+}
+@keyframes blueprint-drift{
+  to{background-position:60px 60px,60px 60px,90px 90px}
+}
+
+/* 2) First four project cards: white card look + rise in at an angle */
+.project:nth-of-type(-n+4){
+  background:#fff;
+  border:1px solid var(--line);
+  padding:28px;
+  box-shadow:0 10px 30px -22px rgba(29,29,27,.45);
+  transform-origin:50% 100%;
+}
+@keyframes card-rise{
+  from{
+    opacity:0;
+    transform:perspective(1200px) rotateX(18deg) rotateY(-10deg) translateY(90px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:perspective(1200px) rotateX(0) rotateY(0) translateY(0) scale(1);
+  }
+}
+/* scroll-driven where supported, otherwise a timed rise on load */
+@supports (animation-timeline:view()){
+  .project:nth-of-type(-n+4){
+    animation:card-rise linear both;
+    animation-timeline:view();
+    animation-range:entry 0% cover 40%;
+  }
+}
+@supports not (animation-timeline:view()){
+  .project:nth-of-type(-n+4){
+    animation:card-rise .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+}
+
+/* hover: card lifts slightly, gold edge appears */
+.project:nth-of-type(-n+4){
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s;
+}
+.project:nth-of-type(-n+4):hover{
+  transform:perspective(1200px) rotateX(3deg) rotateY(-2deg) translateY(-8px);
+  box-shadow:0 22px 40px -22px rgba(29,29,27,.5);
+  border-color:var(--gold);
+}
+
+/* 3) Respect users who turn off motion */
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .project:nth-of-type(-n+4){animation:none;transition:none}
+  .project:nth-of-type(-n+4):hover{transform:none}
+}
